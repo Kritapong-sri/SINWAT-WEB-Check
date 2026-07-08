@@ -1,0 +1,1161 @@
+/* ==========================================================================
+   Sakura Pixel Theme - Stylesheet
+   ========================================================================== */
+
+/* Google Font Reset & CSS Variables */
+:root {
+  --color-bg: #FAF6EE;        /* Retro Cream */
+  --color-border: #3C2F2F;    /* Espresso Dark Brown */
+  --color-sakura-pink: #FFB7C5; /* Sakura Pink */
+  --color-sakura-dark: #FF8FA3; /* Accent Pink */
+  --color-sakura-light: #FFF0F2; /* Very Light Pink */
+  --color-leaf-green: #9BD6A3;  /* Pastel Leaf Green */
+  --color-leaf-light: #C0EBC5;  /* Light Mint */
+  --color-leaf-dark: #68A873;   /* Deep Mint Green */
+  --color-white: #FFFFFF;
+  --color-gray: #8B8080;
+  --color-heart-empty: #E3D9D9;
+  
+  --font-retro: 'Press Start 2P', monospace;
+  --font-thai: 'Itim', cursive, sans-serif;
+  
+  --pixel-size: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-border);
+  font-family: var(--font-thai);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+  padding: 20px 10px;
+  image-rendering: pixelated;
+}
+
+/* Background Decorations (Sakura Trees) */
+.bg-decorations {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-tree-left {
+  position: absolute;
+  bottom: -10px;
+  left: 10px;
+  width: 200px;
+  height: 200px;
+  opacity: 0.8;
+}
+
+.bg-tree-right {
+  position: absolute;
+  bottom: -10px;
+  right: 10px;
+  width: 200px;
+  height: 200px;
+  opacity: 0.8;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 1100px) {
+  .bg-tree-left, .bg-tree-right {
+    display: none;
+  }
+}
+
+/* Background Canvas */
+#sakura-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-left: 4px solid var(--color-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sakura-pink);
+  border: 4px solid var(--color-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sakura-dark);
+}
+
+/* ==========================================================================
+   Pixel Art Components (UI Kit)
+   ========================================================================== */
+
+/* Pixel Box Container */
+.pixel-box {
+  background: var(--color-white);
+  border: 4px solid var(--color-border);
+  outline: 4px solid var(--color-white);
+  outline-offset: -8px;
+  box-shadow: 6px 6px 0px 0px rgba(60, 47, 47, 0.15);
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.pixel-box.inner-box {
+  background: var(--color-sakura-light);
+  box-shadow: none;
+  outline-color: var(--color-sakura-light);
+  border-width: 4px;
+  margin-bottom: 15px;
+  padding: 15px;
+}
+
+/* Pixel Buttons */
+.pixel-btn {
+  font-family: var(--font-thai);
+  font-weight: bold;
+  font-size: 18px;
+  padding: 10px 20px;
+  border: 4px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-border);
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 0 var(--color-border);
+  transform: translateY(0);
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+  user-select: none;
+}
+
+.pixel-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 0 var(--color-border);
+}
+
+.pixel-btn.small-btn {
+  font-size: 14px;
+  padding: 6px 12px;
+  border-width: 3px;
+  box-shadow: 0 3px 0 0 var(--color-border);
+}
+
+.pixel-btn.small-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 0 var(--color-border);
+}
+
+.pixel-btn.primary-btn {
+  background-color: var(--color-sakura-pink);
+}
+.pixel-btn.primary-btn:hover {
+  background-color: var(--color-sakura-dark);
+}
+
+.pixel-btn.submit-btn {
+  background-color: var(--color-sakura-pink);
+  font-size: 20px;
+  padding: 12px 24px;
+}
+.pixel-btn.submit-btn:hover {
+  background-color: var(--color-sakura-dark);
+  animation: pulse-pixel 0.5s infinite alternate;
+}
+
+.pixel-btn.info-btn {
+  background-color: var(--color-leaf-light);
+}
+.pixel-btn.info-btn:hover {
+  background-color: var(--color-leaf-green);
+}
+
+.pixel-btn.danger-btn {
+  background-color: #ff9e9e;
+}
+.pixel-btn.danger-btn:hover {
+  background-color: #ff7b7b;
+}
+
+.pixel-btn.prev-btn {
+  background-color: #efefef;
+}
+
+/* Pixel Link Button (Text only with pixel hover) */
+.pixel-link-btn {
+  background: none;
+  border: none;
+  font-family: var(--font-thai);
+  font-size: 16px;
+  color: var(--color-border);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 5px;
+  font-weight: bold;
+}
+.pixel-link-btn:hover {
+  color: var(--color-sakura-dark);
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.pixel-label {
+  display: block;
+  font-family: var(--font-thai);
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.pixel-label.sub-label {
+  font-size: 16px;
+  color: #6d5b5b;
+}
+
+.pixel-input {
+  width: 100%;
+  font-family: var(--font-thai);
+  font-size: 18px;
+  padding: 10px 12px;
+  border: 4px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-border);
+  outline: none;
+  border-radius: 0;
+}
+.pixel-input:focus {
+  border-color: var(--color-sakura-dark);
+  background-color: var(--color-sakura-light);
+}
+
+.pixel-textarea {
+  width: 100%;
+  font-family: var(--font-thai);
+  font-size: 18px;
+  padding: 12px;
+  border: 4px solid var(--color-border);
+  background: var(--color-white);
+  color: var(--color-border);
+  outline: none;
+  resize: vertical;
+  border-radius: 0;
+}
+.pixel-textarea:focus {
+  border-color: var(--color-sakura-dark);
+  background-color: var(--color-sakura-light);
+}
+
+.pixel-divider {
+  border: none;
+  border-top: 4px dashed var(--color-border);
+  margin: 20px 0;
+  height: 0;
+}
+
+/* ==========================================================================
+   Layout Containers
+   ========================================================================== */
+.app-container {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 10px 0 50px 0;
+}
+
+/* Header */
+.app-header {
+  padding: 20px;
+  text-align: center;
+  background-color: var(--color-white);
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pixel-title {
+  font-family: var(--font-retro);
+  font-size: 20px;
+  color: var(--color-border);
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sakura-icon {
+  display: inline-block;
+  animation: sakura-sway 3s ease-in-out infinite alternate;
+}
+
+.audio-control {
+  margin-top: 5px;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  padding: 12px 20px;
+  background: var(--color-white);
+}
+
+.progress-label {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.progress-bar-outer {
+  height: 24px;
+  border: 4px solid var(--color-border);
+  background: #E3D9D9;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-sakura-pink),
+    var(--color-sakura-pink) 10px,
+    var(--color-sakura-dark) 10px,
+    var(--color-sakura-dark) 20px
+  );
+  width: 0%;
+  transition: width 0.3s cubic-bezier(0.1, 0.8, 0.3, 1);
+}
+
+/* Main Game Window */
+.game-window {
+  min-height: 400px;
+  padding: 30px;
+  background-color: var(--color-white);
+}
+
+/* Step Sections */
+.step-section {
+  display: none;
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+.step-section.active {
+  display: block;
+}
+
+.step-title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-subtitle {
+  font-size: 16px;
+  color: var(--color-gray);
+  margin-bottom: 25px;
+}
+
+/* Step Navigation */
+.step-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 15px;
+}
+
+/* ==========================================================================
+   STEP 1: Avatar Customization
+   ========================================================================== */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.avatar-option {
+  border: 4px solid var(--color-heart-empty);
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--color-white);
+  transition: all 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar-option:hover {
+  background-color: var(--color-sakura-light);
+  border-color: var(--color-sakura-pink);
+  transform: translateY(-2px);
+}
+
+.avatar-option.selected {
+  border-color: var(--color-leaf-dark);
+  background-color: var(--color-leaf-light);
+  box-shadow: 0 4px 0 0 rgba(104, 168, 115, 0.3);
+}
+
+.avatar-img-wrapper {
+  background: rgba(255,255,255,0.7);
+  border: 3px dashed var(--color-border);
+  padding: 8px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar-svg {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.avatar-name {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   STEP 2: 100-Heart Rating
+   ========================================================================== */
+.heart-container-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px !important;
+}
+
+.score-display {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-family: var(--font-retro);
+  background-color: var(--color-white);
+  border: 4px solid var(--color-border);
+  padding: 8px 20px;
+}
+
+.score-number {
+  font-size: 32px;
+  color: var(--color-sakura-dark);
+  font-weight: bold;
+}
+
+.score-unit {
+  font-size: 16px;
+  color: var(--color-border);
+  margin-left: 5px;
+}
+
+.heart-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  max-width: 380px;
+  width: 100%;
+  margin: 0 auto 20px auto;
+  user-select: none;
+  touch-action: none;
+}
+
+.pixel-heart {
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: transform 0.05s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixel-heart:hover {
+  transform: scale(1.2);
+}
+
+.pixel-heart svg {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.pixel-heart.empty svg .heart-fill {
+  fill: var(--color-heart-empty);
+}
+
+.pixel-heart.filled svg .heart-fill {
+  fill: var(--color-sakura-dark);
+}
+
+.score-status-box {
+  background: var(--color-white);
+  border: 4px solid var(--color-border);
+  padding: 12px 20px;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-status-desc {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.status-svg {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   STEP 3: Quest Form / Questions
+   ========================================================================== */
+.quest-card {
+  margin-bottom: 25px !important;
+  position: relative;
+  padding: 20px !important;
+}
+
+.quest-number {
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  font-family: var(--font-retro);
+  font-size: 12px;
+  background-color: var(--color-border);
+  color: var(--color-white);
+  padding: 4px 8px;
+}
+
+.quest-question {
+  margin-top: 5px;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.mood-selection {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mood-btn {
+  background: var(--color-white);
+  border: 4px solid var(--color-border);
+  padding: 10px 5px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.1s ease;
+  font-family: var(--font-thai);
+  font-weight: bold;
+  border-radius: 0;
+  outline: none;
+}
+
+.mood-btn:hover {
+  background-color: var(--color-sakura-light);
+  transform: translateY(-2px);
+}
+
+.mood-btn.active {
+  background-color: var(--color-leaf-light);
+  border-color: var(--color-leaf-dark);
+  box-shadow: 0 4px 0 0 rgba(104, 168, 115, 0.3);
+}
+
+.mood-emoji {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 32px;
+}
+
+.mood-svg {
+  image-rendering: pixelated;
+  display: block;
+}
+
+.mood-text {
+  font-size: 14px;
+}
+
+.margin-top-sm {
+  margin-top: 15px;
+}
+
+/* ==========================================================================
+   STEP 4: Review Screen
+   ========================================================================== */
+.summary-review {
+  padding: 20px !important;
+}
+
+.review-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.review-avatar-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.review-name-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-name-label .label {
+  font-size: 14px;
+  color: var(--color-gray);
+}
+
+.review-name-label .val {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.review-stats {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-white);
+  border: 3px solid var(--color-border);
+  padding: 6px 12px;
+}
+
+.stat-item .label {
+  font-size: 13px;
+  color: var(--color-gray);
+}
+
+.stat-item .val {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.review-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.answer-box {
+  background: var(--color-white);
+  border: 3px solid var(--color-border);
+  padding: 12px 15px;
+}
+
+.answer-title {
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--color-sakura-dark);
+  margin-bottom: 5px;
+}
+
+.answer-content {
+  font-size: 16px;
+  word-break: break-word;
+  white-space: pre-line;
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-window {
+  width: 100%;
+  max-width: 580px;
+  background: var(--color-white);
+  padding: 24px;
+  animation: modal-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.modal-header {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px dashed var(--color-border);
+  padding-bottom: 10px;
+}
+
+.modal-title {
+  font-family: var(--font-retro);
+  font-size: 16px;
+  color: var(--color-sakura-dark);
+}
+
+.modal-close-x {
+  background: none;
+  border: none;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--color-border);
+  cursor: pointer;
+}
+.modal-close-x:hover {
+  color: var(--color-sakura-dark);
+}
+
+.modal-body {
+  margin-bottom: 20px;
+}
+
+.modal-subtitle {
+  font-weight: bold;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.modal-description-text {
+  font-size: 14px;
+  color: var(--color-gray);
+  margin-top: 15px;
+  text-align: center;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.modal-footer.justify-between {
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   HEALTH CARD RENDER (Retro Quest Certificate)
+   ========================================================================== */
+#health-card-preview-container {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0;
+  width: 100%;
+}
+
+.health-card-render {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(var(--color-sakura-light) 20%, transparent 20%),
+                    radial-gradient(var(--color-sakura-light) 20%, transparent 20%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+  border: 6px solid var(--color-border) !important;
+  outline: 6px solid var(--color-white) !important;
+  outline-offset: -12px;
+  padding: 25px 25px 20px 25px !important;
+  box-shadow: none !important;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.card-watermark {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-family: var(--font-retro);
+  font-size: 48px;
+  color: rgba(60, 47, 47, 0.04);
+  transform: rotate(-15deg);
+  pointer-events: none;
+  font-weight: bold;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 4px dashed var(--color-border);
+  padding-bottom: 8px;
+}
+
+.card-badge {
+  font-family: var(--font-retro);
+  font-size: 10px;
+  background: var(--color-border);
+  color: var(--color-sakura-pink);
+  padding: 3px 6px;
+  font-weight: bold;
+}
+
+.card-date {
+  font-family: var(--font-retro);
+  font-size: 10px;
+  color: var(--color-border);
+  font-weight: bold;
+}
+
+.card-profile-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.card-avatar-box {
+  background: var(--color-white);
+  border: 4px solid var(--color-border);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+}
+
+.card-avatar-box svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-name {
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.card-title-status {
+  font-size: 13px;
+  color: var(--color-sakura-dark);
+  font-weight: bold;
+}
+
+.card-stats-section {
+  background: var(--color-white);
+  border: 3px solid var(--color-border);
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.card-stat-bar-group {
+  margin-bottom: 10px;
+}
+.card-stat-bar-group:last-child {
+  margin-bottom: 0;
+}
+
+.card-stat-label {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--color-gray);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.card-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-stat-progress-outer {
+  flex-grow: 1;
+  height: 16px;
+  border: 3px solid var(--color-border);
+  background: var(--color-heart-empty);
+}
+
+.card-stat-progress-inner {
+  height: 100%;
+  background: var(--color-sakura-dark);
+}
+
+.card-stat-value {
+  font-family: var(--font-retro);
+  font-size: 10px;
+  font-weight: bold;
+  width: 50px;
+  text-align: right;
+}
+
+.card-status-text {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-quest-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.card-quest-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255,255,255,0.5);
+  border-left: 4px solid var(--color-sakura-pink);
+  padding: 4px 10px;
+}
+
+.card-quest-q {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--color-gray);
+}
+
+.card-quest-a {
+  font-size: 14px;
+  color: var(--color-border);
+  word-break: break-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.card-footer {
+  text-align: center;
+  border-top: 3px dashed var(--color-border);
+  padding-top: 10px;
+}
+
+.card-motto {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--color-gray);
+}
+
+/* ==========================================================================
+   History Listing
+   ========================================================================== */
+.history-list-container {
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.history-item {
+  border: 3px solid var(--color-border);
+  background: var(--color-sakura-light);
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-item:last-child {
+  margin-bottom: 0;
+}
+
+.history-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-date {
+  font-size: 13px;
+  color: var(--color-gray);
+}
+
+.history-name {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.history-rating {
+  font-weight: bold;
+  color: var(--color-sakura-dark);
+}
+
+.history-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.no-history-msg {
+  text-align: center;
+  color: var(--color-gray);
+  padding: 30px 10px;
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.app-footer {
+  text-align: center;
+  margin-top: 20px;
+  padding: 10px;
+  font-size: 13px;
+  color: var(--color-gray);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(0.9) translateY(-20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes sakura-sway {
+  from { transform: rotate(-5deg) scale(1); }
+  to { transform: rotate(10deg) scale(1.1); }
+}
+
+@keyframes pulse-pixel {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.1); }
+}
+
+/* Responsive Rules */
+@media (max-width: 600px) {
+  body {
+    padding: 10px 5px;
+  }
+  
+  .game-window {
+    padding: 15px;
+  }
+  
+  .pixel-title {
+    font-size: 15px;
+  }
+  
+  .avatar-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .heart-grid {
+    gap: 4px;
+  }
+  
+  .mood-selection {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .mood-selection .mood-btn:last-child {
+    grid-column: span 2;
+  }
+  
+  .review-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .review-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .modal-window {
+    padding: 15px;
+  }
+  
+  .health-card-render {
+    padding: 15px !important;
+  }
+  
+  .card-profile-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
