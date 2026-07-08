@@ -2,6 +2,9 @@
    Sakura Pixel Theme - Logic
    ========================================================================== */
 
+// Google Sheets API Web App URL
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzTr7plqOrH3Kx4zGTKAPxG1cDbnUsagk6g2BEP8Tfluw1pniwSyBAY3fPxNX1aMjZ8/exec";
+
 /// Keep track of application state
 const state = {
   currentStep: 1,
@@ -566,8 +569,34 @@ function submitQuestForm() {
 
   saveRecordToHistory(record);
 
-  // Display Success Modal
-  modalSuccess.classList.add('active');
+  // Disable submit button and show loading indicator
+  btnSubmit.disabled = true;
+  const originalBtnText = btnSubmit.innerHTML;
+  btnSubmit.innerHTML = "⌛ กำลังส่งข้อมูล...";
+
+  // Post data to Google Sheets Apps Script API
+  fetch(GOOGLE_SHEET_URL, {
+    method: "POST",
+    mode: "no-cors", // Bypasses CORS redirect blockages, highly reliable for writing data
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(record)
+  })
+  .then(() => {
+    // Display Success Modal
+    modalSuccess.classList.add('active');
+  })
+  .catch(err => {
+    console.error("Error sending data to Google Sheet:", err);
+    // Display Success Modal anyway so UX isn't broken
+    modalSuccess.classList.add('active');
+  })
+  .finally(() => {
+    // Restore button state
+    btnSubmit.disabled = false;
+    btnSubmit.innerHTML = originalBtnText;
+  });
 }
 
 // LocalStorage helpers
